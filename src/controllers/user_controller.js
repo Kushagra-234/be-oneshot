@@ -1,5 +1,6 @@
 import { User } from "../models/user_model.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 const registerUser = async (req, res) => {
   // for registering user we need different things
@@ -91,7 +92,18 @@ const logUserIn = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    return res.status(200).json({ message: "user logged in successfully" });
+    const token = jwt.sign(
+      { id: user._id, userName: user.userName },
+
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1d",
+      },
+    );
+
+    return res
+      .status(200)
+      .json({ message: "user logged in successfully" }, token);
   } catch (e) {
     return res.status(500).json({ message: "Internal server Error" });
   }

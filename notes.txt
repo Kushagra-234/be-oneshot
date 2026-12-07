@@ -1,0 +1,3 @@
+jwt json web token 3 parts header payload signature 
+backend signs it using a secure secret 
+jwt.sign(payload,secretkey,options)
