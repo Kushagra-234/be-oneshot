@@ -7,6 +7,11 @@ const userName = {
   required: true,
 };
 
+const email = {
+  type: String,
+  required: true,
+};
+
 const password = {
   type: String,
   required: true,
@@ -14,6 +19,7 @@ const password = {
 
 const userSchema = new Schema({
   userName,
+  email,
   password,
 });
 
